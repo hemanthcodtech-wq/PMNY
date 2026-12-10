@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-navy: #081C3D;
+  --color-midnight-blue: #030D20;
+  --color-royal-gold: #D4AF37;
+  --color-champagne-gold: #F1D58A;
+  --color-corporate-blue: #1256A0;
+  --color-pure-white: #FFFFFF;
+  --color-ivory-white: #FAF8F2;
+  --color-ice-blue: #EDF3FA;
+  --color-primary-text: #101828;
+  --color-secondary-text: #64748B;
+  --color-border-light: #E2E8F0;
+
+  --font-sora: "Sora", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-jakarta);
+    color: var(--color-primary-text);
+    background-color: var(--color-pure-white);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-sora);
+  }
+
+  nav a, nav button {
+    font-family: var(--font-inter);
+  }
+}
+
+/* Custom subtle gold metallic gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F1D58A 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold decorative hairline */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #D4AF37 50%, transparent 100%);
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
